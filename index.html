@@ -1488,7 +1488,7 @@ window.__test={sel:()=>sel,openByName:n=>openEditor(ITEMS.find(i=>i.name===n)),e
         </div>
         <div class="footer-col">
           <h4>Servicios</h4>
-          <ul><li><a href="#servicios" data-tq="4">Grabado láser</a></li><li><a href="#servicios" data-tq="1">Impresión DTF</a></li><li><a href="#servicios" data-tq="2">Bordado personalizado</a></li><li><a href="#servicios" data-tq="0">Personalización textil</a></li><li><a href="#servicios" data-tq="3">Sublimación textil</a></li><li><a href="/#categorias">Ver todos</a></li></ul>
+          <ul><li><a href="#servicios" data-tq="4">Grabado láser</a></li><li><a href="#servicios" data-tq="1">Impresión DTF</a></li><li><a href="#servicios" data-tq="2">Bordado personalizado</a></li><li><a href="#servicios" data-tq="0">Personalización textil</a></li><li><a href="#servicios" data-tq="3">Sublimación textil</a></li><li><a href="/vasos-termicos-personalizados.html">Vasos térmicos personalizados</a></li><li><a href="/#categorias">Ver todos</a></li></ul>
         </div>
         <div class="footer-col">
           <h4>Empresa</h4>
@@ -1888,6 +1888,11 @@ document.addEventListener('click',function(e){
     var r=window.__pzRoot&&window.__pzRoot.getElementById('tabs');
     if(r){e.preventDefault();go(r,84)}}
 },true)})();
+</script>
+<script>
+/* enlace directo al personalizador del vaso térmico: /#vaso-termico */
+(function(){function go(){if(location.hash!=='#vaso-termico')return;var t=0,iv=setInterval(function(){t++;if(window.__test&&window.__test.openByName){clearInterval(iv);try{window.__test.openByName('Vaso térmico')}catch(e){}}else if(t>40)clearInterval(iv)},250)}
+if(document.readyState==='complete')go();else window.addEventListener('load',go);window.addEventListener('hashchange',go)})();
 </script>
 </body>
 </html>
