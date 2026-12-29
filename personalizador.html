@@ -855,8 +855,8 @@ body.p2 .p1{display:none!important}
 .dm-bar button{background:#000;color:#F9DE00;border:0;border-radius:99px;padding:9px 16px;font:700 13px 'DM Sans',sans-serif;cursor:pointer;margin-right:8px}
 body.p2 .dm-bar{display:block}
 body.p2 #categorias{padding-top:80px!important}
-</style></head>
-<body class="p2">
+</style><style id="pz-loadcss">#pz-loader{position:fixed;inset:0;z-index:99999;background:#0b0b0c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#cfcfd4;font:500 15px/1.4 "DM Sans",system-ui,sans-serif;transition:opacity .35s ease;animation:pzlx 0s linear 12s forwards}#pz-loader.off{opacity:0;pointer-events:none}#pz-loader i{width:38px;height:38px;border-radius:50%;border:3px solid #2a2a2f;border-top-color:#F9DE00;animation:pzsp .8s linear infinite}@keyframes pzsp{to{transform:rotate(360deg)}}@keyframes pzlx{to{visibility:hidden}}</style></head>
+<body class="p2"><div id="pz-loader"><i></i><span>Cargando el personalizador…</span></div><script>(function(){var L=document.getElementById("pz-loader"),n=0;function off(){if(!L)return;L.classList.add("off");setTimeout(function(){L&&L.parentNode&&L.parentNode.removeChild(L);L=null},450)}var iv=setInterval(function(){n++;var R=window.__pzRoot,t=R&&R.getElementById&&R.getElementById("tabs");if(document.readyState==="complete"&&t&&t.children.length){clearInterval(iv);setTimeout(off,350)}else if(n>80){clearInterval(iv);off()}},100)})();</script>
 
 <nav class="nav" id="nav">
   <div class="nav-inner">
