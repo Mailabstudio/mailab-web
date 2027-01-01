@@ -98,10 +98,12 @@ function upd(fromPre){if(!fromPre)pre.forEach(function(x){x.classList.remove('on
  var ot=oth.value.trim();var date=d.value?d.value.split('-').reverse().join('/'):'';
  var sum=document.getElementById('pkSum');
  sum.innerHTML=(list.length||ot)?'<b>Tu pack:</b> '+(list.join(' · ')||'—')+(ot?' · <b>Otro:</b> '+ot.replace(/</g,'&lt;'):'')+(qty?' · <b>'+qty+'</b> '+(qty==='1'?'unidad':'unidades'):'')+(date?' · Feria: '+date:''):'Elige al menos un producto, o cuéntanos qué necesitas, para preparar tu solicitud.';
- var nm=emp.value.trim();var body=(list.length?'Productos: '+list.join(', ')+'.\n':'')+(ot?'Otro producto o comentario: '+ot+'.\n':'')+(qty?'Cantidad aproximada: '+qty+'.\n':'')+(date?'Fecha de la feria: '+date+'.\n':'');
+ var nm=emp.value.trim();
+ function blk(h,c,w){return (w?'*'+h+'*':h.toUpperCase()+':')+'\n'+c+'\n\n'}
+ function mk(w){return (list.length?blk('Productos',list.map(function(x){return '- '+x}).join('\n'),w):'')+(ot?blk('Otro producto o comentario',ot,w):'')+(qty?blk('Cantidad aproximada',qty+(/^\d+$/.test(qty)?(qty==='1'?' pack':' packs'):''),w):'')+(date?blk('Fecha de la feria',date,w):'')}
  var head='Hola, '+(nm?'soy '+nm+' y ':'')+'me gustaría pedir presupuesto de un pack de bienvenida para una feria.\n\n';
- var msgWa=head+body+'\nTe paso mi logo por aquí. Me gustaría consultar precio y disponibilidad.';
- var msgMail=head+body+'\nAdjunto mi logo a este mensaje. Me gustaría consultar precio y disponibilidad.\n\nGracias.';
+ var msgWa=head+mk(true)+'Te paso mi logo por aquí. Me gustaría consultar precio y disponibilidad.';
+ var msgMail=head+mk(false)+'Adjunto mi logo a este mensaje. Me gustaría consultar precio y disponibilidad.\n\nGracias.';
  var wa=document.getElementById('pkWa'),ml=document.getElementById('pkMail');
  wa.href='https://wa.me/34711264863?text='+encodeURIComponent(msgWa);ml.href='mailto:info@mailabstudio.com?subject='+encodeURIComponent('Presupuesto pack de bienvenida')+'&body='+encodeURIComponent(msgMail);
  [wa,ml].forEach(function(a){a.setAttribute('aria-disabled',(list.length||ot)?'false':'true')})}
